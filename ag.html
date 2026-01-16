@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Age Calendar</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 380px;
+            background: #222;
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        input,
+        button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 5px;
+            border: none;
+        }
+
+        button {
+            background: gold;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .calendar {
+            display: grid;
+            grid-template-columns: repeat(10, 1fr);
+            gap: 4px;
+            margin-top: 15px;
+        }
+
+        .week {
+            width: 12px;
+            height: 12px;
+            background: #444;
+            border-radius: 2px;
+        }
+
+        .lived {
+            background: gold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2>Age Calendar 🎂</h2>
+
+        <label>Date of Birth</label>
+        <input type="date" id="dob">
+
+        <button onclick="calculateAge()">Calculate Age</button>
+
+        <div class="result" id="result"></div>
+
+        <div class="calendar" id="calendar"></div>
+    </div>
+
+    <script>
+        function calculateAge() {
+            const dobInput = document.getElementById("dob").value;
+            if (!dobInput) return;
+
+            const dob = new Date(dobInput);
+            const today = new Date();
+
+            let years = today.getFullYear() - dob.getFullYear();
+            let months = today.getMonth() - dob.getMonth();
+            let days = today.getDate() - dob.getDate();
+
+            if (days < 0) {
+                months--;
+                days += new Date(today.getFullYear(), today.getMonth(), 0).getDate();
+            }
+
+            if (months < 0) {
+                years--;
+                months += 12;
+            }
+
+            document.getElementById("result").innerHTML =
+                `<b>${years}</b> years, <b>${months}</b> months, <b>${days}</b> days old`;
+
+            // Life calendar (weeks lived)
+            const weeksLived = Math.floor((today - dob) / (1000 * 60 * 60 * 24 * 7));
+            const totalWeeks = 90 * 52; // 90 year lifespan
+
+            const calendar = document.getElementById("calendar");
+            calendar.innerHTML = "";
+
+            for (let i = 0; i < totalWeeks; i++) {
+                const week = document.createElement("div");
+                week.classList.add("week");
+                if (i < weeksLived) week.classList.add("lived");
+                calendar.appendChild(week);
+            }
+        }
+    </script>
+
+</body>
+
+</html>
